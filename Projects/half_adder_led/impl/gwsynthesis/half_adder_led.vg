@@ -1,0 +1,46 @@
+//
+//Written by GowinSynthesis
+//Tool Version "V1.9.11.03 Education"
+//Wed Jun 17 16:51:23 2026
+
+//Source file index table:
+//file0 "\C:/Users/User/code/fpga/Projects/half_adder_led/src/half_adder_led.v"
+`pragma protect begin_protected
+`pragma protect version="2.3"
+`pragma protect author="default"
+`pragma protect author_info="default"
+`pragma protect encrypt_agent="GOWIN"
+`pragma protect encrypt_agent_info="GOWIN Encrypt Version 2.3"
+
+`pragma protect encoding=(enctype="base64", line_length=76, bytes=256)
+`pragma protect key_keyowner="GOWIN",key_keyname="GWK2023-09",key_method="rsa"
+`pragma protect key_block
+c66Ipf4jzMvf6bD9QUdWRY1asVPAG+mwA3SI+xSwDmeT1GvTTdbPQSPI1JZwDGUhL0OSiZdRVEN2
+P0RX8lxTZqdXLQCcfeFfwSfB795OY55BKSEotxbU5xOmcoqzLISbdrkhcH0dumlSHuwo9LnBzln0
+sbjF/ulDadvwZCG6vMCGlDl+i346TGDNncCuwdsUN6JsJU2n3MK6mVrIOSaBAo/DCW1iQJ2mgRlx
+Qtzx505gylpXWyM3ROKCVtLcBIvdr8vOCcV2+SMU7CPWbQZgFl/BVnJcPUGqS4qL+9t2AguBEHXT
+yr2G/6uLjVm1ilsYl+R9fHVbeyTHB8NCEPKGhQ==
+
+`pragma protect encoding=(enctype="base64", line_length=76, bytes=960)
+`pragma protect data_keyowner="default-ip-vendor"
+`pragma protect data_keyname="default-ip-key"
+`pragma protect data_method="aes128-cfb"
+`pragma protect data_block
+Ls3ql7ZYIqOxQRQCNByXgQ8avKfxNtp01e9w07fJFazOz5hoiZo4xK778cXTTL1mihTRO5tO8IlT
+nFeWxIGIe8MvzUvRswAJyU1wIltfXRweChrVdsNPSSC6BwnNjfi3fRKc4vil/QakvuoDDbXV6Vaz
+8vocb1Tk3BtWc0zVVO5g5sJarXg76fUGxTj5I56BeR/XDYZkOeNqGUmwOfk2nSKjlLC97s2tHShk
+ZaqkVwgGSzWMHGgfzqC64yBemMg3nRDUsqOdKidW5wSB3S1gK0+/QUCTP51wKgmlqfSha2k9Wo3A
+Qs4W/6VZMIXfYmzskwagGbCZbw+ZbmAngUQBP6PTiW+5IH8yCYK0zwKO2m8WtfhVfHEVeQbq0OAy
+ZgKtd1qQdSvF5Z2c/bqPR9V+/SLjyqEYOA4VHKkrtpxqTcvOs5Irosu+EjF1sRnh7HbVWkjptKKe
+btLLwTEQRNOsSY+mZz/8ntYlJpz8b5sUPSJtsEh0wWmU41xwoZoeWzMAbxtjp549EQyejdKgXPRr
+jvDBNiT8kflIUtcvEinV7lBKRnOEkNltF9aRfB1GdORR7bEafOufDLeyYgiNcLo5ZwGbL5C7PlT7
+c4MhjFtCPqjOWi9BiuiD0Z5qm4rOxYl0gUnwIPrkOh0yRQhs/3DKkNIRuP2VF0QRNfNgn4Cmevtu
++iH9iyONaz6K/Amxgc+XLKjdMNgaFLWnhrGfzukRajgDENV5F59bIiOyCwIFEfMLGliK1PFGScxp
+yWrRrnKbtmhJ31fFR/XhfRAFXsuloODRnXz5xDfiICGYJOsEeAvcYVWT2uXv0LO7XIDzWDnMG/CB
+fD6ELTAYAcpxdh7cHua3AmodRqkknGTuFoBqic9ZXel9+yIB9MXnOYF5kGkgee8HCjylfuleeUHD
+KgKfaTrNJpjgWM1xzwB4vulPZbyCHWrQd3hlXdbhNRNvwxkAIv54yPHjsJCz34fVV1cbYpYPiLsi
+FVfwYfvO8UbaGYpKMJUr11KKiOVD6hunCrucsTRITtHwZnDZShqQOgdf78fOFPnfqQ7j+2A1xCj8
+HRylsEeW5Mr6oepAUadO+JvBKvoGkaY5UzRNLz5MbGO1CNoye+Y50U+3Z1xIxM1Sc6W1PMGt0lNW
+U8hXrAnJIL9TyGxakLcg4x5WGFP7f9CN2kUkp1nTInaxbMeGGvWL8WuIsdPEZZ8ZXXfJbqrgFfMZ
+lW6B0zYtAOFwfGAcf5ozSSp1ojihXj3zxXrtB/4+CuSEY0wNHKJy+D9S2X1eVM+8
+`pragma protect end_protected
