@@ -1,0 +1,6 @@
+Reading netlist file: "C:\Users\User\code\fpga\Projects\bl702_uart_probe\impl\gwsynthesis\bl702_uart_probe.vg"
+Parsing netlist file "C:\Users\User\code\fpga\Projects\bl702_uart_probe\impl\gwsynthesis\bl702_uart_probe.vg" completed
+Processing netlist completed
+Reading constraint file: "C:\Users\User\code\fpga\Projects\bl702_uart_probe\src\bl702_uart_probe.cst"
+ERROR  (CT1113) : "C:\Users\User\code\fpga\Projects\bl702_uart_probe\src\bl702_uart_probe.cst":5 | Can't find pad location '26' in current package
+Physical Constraint parsed completed with errors

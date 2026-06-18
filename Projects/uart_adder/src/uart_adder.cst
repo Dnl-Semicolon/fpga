@@ -1,0 +1,12 @@
+// Tang Nano 1K (GW1NZ-1 QN48) constraints — UART project.
+//
+// clk      : 27 MHz onboard crystal  -> pad 47
+// uart_tx  : FPGA serial output      -> pad 19 (IOR6J).
+//            Jumper this header hole to the BL_IO27 hole (BL702 GPIO_27 = its
+//            UART RX). Same board => shared ground, no extra wire needed.
+
+IO_LOC "clk" 47;
+IO_PORT "clk" IO_TYPE=LVCMOS33;
+
+IO_LOC "uart_tx" 19;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;

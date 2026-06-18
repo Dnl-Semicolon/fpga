@@ -1,0 +1,15 @@
+// Constraints for top_uart_calc (the request/response calculator).
+// Use THIS .cst for the calc build, not uart_adder.cst (remove/exclude that one
+// so clk/uart_tx aren't defined twice).
+//
+//   pin 19 uart_tx --> BL_IO27   (FPGA transmits to PC)
+//   pin 20 uart_rx <-- BL_IO26   (FPGA receives from PC)
+
+IO_LOC "clk" 47;
+IO_PORT "clk" IO_TYPE=LVCMOS33;
+
+IO_LOC "uart_tx" 19;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+
+IO_LOC "uart_rx" 20;
+IO_PORT "uart_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;

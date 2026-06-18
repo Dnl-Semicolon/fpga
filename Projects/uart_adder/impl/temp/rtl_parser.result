@@ -1,0 +1,142 @@
+[
+ {
+  "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/top_uart_calc.v",
+  "InstLine" : 13,
+  "InstName" : "top_uart_calc",
+  "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/top_uart_calc.v",
+  "ModuleLine" : 13,
+  "ModuleName" : "top_uart_calc",
+  "SubInsts" : [
+   {
+    "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/top_uart_calc.v",
+    "InstLine" : 26,
+    "InstName" : "u_rx",
+    "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/uart_rx.v",
+    "ModuleLine" : 12,
+    "ModuleName" : "uart_rx"
+   },
+   {
+    "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/top_uart_calc.v",
+    "InstLine" : 44,
+    "InstName" : "u_add",
+    "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+    "ModuleLine" : 47,
+    "ModuleName" : "adder4",
+    "SubInsts" : [
+     {
+      "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+      "InstLine" : 56,
+      "InstName" : "fa0",
+      "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+      "ModuleLine" : 27,
+      "ModuleName" : "full_adder",
+      "SubInsts" : [
+       {
+        "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "InstLine" : 36,
+        "InstName" : "ha1",
+        "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "ModuleLine" : 11,
+        "ModuleName" : "half_adder"
+       },
+       {
+        "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "InstLine" : 37,
+        "InstName" : "ha2",
+        "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "ModuleLine" : 11,
+        "ModuleName" : "half_adder"
+       }
+      ]
+     },
+     {
+      "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+      "InstLine" : 57,
+      "InstName" : "fa1",
+      "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+      "ModuleLine" : 27,
+      "ModuleName" : "full_adder",
+      "SubInsts" : [
+       {
+        "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "InstLine" : 36,
+        "InstName" : "ha1",
+        "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "ModuleLine" : 11,
+        "ModuleName" : "half_adder"
+       },
+       {
+        "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "InstLine" : 37,
+        "InstName" : "ha2",
+        "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "ModuleLine" : 11,
+        "ModuleName" : "half_adder"
+       }
+      ]
+     },
+     {
+      "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+      "InstLine" : 58,
+      "InstName" : "fa2",
+      "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+      "ModuleLine" : 27,
+      "ModuleName" : "full_adder",
+      "SubInsts" : [
+       {
+        "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "InstLine" : 36,
+        "InstName" : "ha1",
+        "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "ModuleLine" : 11,
+        "ModuleName" : "half_adder"
+       },
+       {
+        "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "InstLine" : 37,
+        "InstName" : "ha2",
+        "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "ModuleLine" : 11,
+        "ModuleName" : "half_adder"
+       }
+      ]
+     },
+     {
+      "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+      "InstLine" : 59,
+      "InstName" : "fa3",
+      "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+      "ModuleLine" : 27,
+      "ModuleName" : "full_adder",
+      "SubInsts" : [
+       {
+        "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "InstLine" : 36,
+        "InstName" : "ha1",
+        "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "ModuleLine" : 11,
+        "ModuleName" : "half_adder"
+       },
+       {
+        "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "InstLine" : 37,
+        "InstName" : "ha2",
+        "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/adders.v",
+        "ModuleLine" : 11,
+        "ModuleName" : "half_adder"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "InstFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/top_uart_calc.v",
+    "InstLine" : 55,
+    "InstName" : "u_tx",
+    "ModuleFile" : "C:/Users/User/code/fpga/Projects/uart_adder/src/uart_tx.v",
+    "ModuleLine" : 18,
+    "ModuleName" : "uart_tx"
+   }
+  ]
+ }
+]

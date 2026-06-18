@@ -11,7 +11,7 @@
 
 - Software dev (bachelor's, almost done), **first IT intern** at an electronic-engineering R&D company.
 - I own the IT/software side of the project, but I'm also training on EE to broaden skills.
-- Strong on software/CS: logic gates, HTTP, OSI, TCP/IP, scripting/Python.
+- Strong on software/CS: logic gates (not really, i've learnt discrete maths but logic gates are like this real ass thing, and when problem solving you gotta map it to these logic gates cuz things like FPGA lack anything we have abstracted at the highest level), HTTP, OSI, TCP/IP, scripting/Python/Javascript.
 - **Beginner on hardware/EE.** Flip-flops, sequential logic, and HDL were new as of the first project.
 - Learning style: **keep explaining the concepts** (concept primer → code → full click-by-click rundown).
   Don't just dump code. I want to actually learn the EE side.
@@ -99,6 +99,7 @@ Show result on the single RGB LED:
 **Files (on disk, reusable):**
 - `C:\Users\User\code\fpga\half_adder_led\src\half_adder_led.v`
 - `C:\Users\User\code\fpga\half_adder_led\src\half_adder_led.cst`
+- `C:\Users\User\code\fpga\Projects\half_adder_led`
 
 **Verilog (combinational, no clock needed):**
 ```verilog
@@ -138,31 +139,110 @@ debugged (was a GND/wiring/orientation issue, not code).
 
 ---
 
+## Project 2 — UART (TX + RX) + 4-bit ripple-carry adder + live web dashboard ✅ DONE & WORKING
+
+**Goal:** half adder → full adder → 4-bit ripple-carry adder; stream results to the PC over UART;
+build a Vite/React/Tailwind dashboard; then close the loop with a request/response calculator the
+PC drives and the FPGA actually computes. (Pulled in roadmap items 2 + 4 at once: the baud
+generator IS a clock divider, and UART was the goal.)
+
+**BIG hardware discovery — Tang Nano 1K specific (this cost real effort, don't relearn it):**
+- The BL702 USB-serial is **NOT hardwired to the FPGA** (unlike the 9K, where it's fixed to pins
+  17/18). The only BL702↔FPGA link is **JTAG** (for programming). Three BL702 GPIOs are broken out
+  to header pins; you must **jumper** an FPGA pin to them to use serial.
+- From the shipped firmware (`RV-Debugger-BL702/firmware/app/usb2uartjtag/io_cfg.h`):
+  - `UART_TXD = GPIO_26` → header **`BL_IO26`** (BL702 transmits → this is the FPGA's RX source).
+  - `UART_RXD = GPIO_27` → header **`BL_IO27`** (BL702 receives → this is the FPGA's TX target).
+- Sipeed's pinout diagram prints the **BL702 GPIO numbers (23/26/27)** in the grey "IC pin number"
+  slot for these three pins — those are NOT GW1NZ pads, and Gowin rejects them
+  (`ERROR CT1113 Can't find pad location '26'`). Real pads come from the normal IOxxx labels only.
+
+**Wiring (TWO jumpers, shared board ground — no extra GND wire):**
+- FPGA **pin 19** (`uart_tx`) → header **`BL_IO27`**
+- FPGA **pin 20** (`uart_rx`) → header **`BL_IO26`**
+- Open the board's COM port at **115200 8N1**.
+
+**Files (on disk, reusable):** `C:\Users\User\code\fpga\uart_adder\`
+- `src/uart_tx.v` — 8N1 transmitter (4-state FSM + baud divider). **Reuse for RS485.**
+- `src/uart_rx.v` — 8N1 receiver (2-FF synchronizer + mid-bit sampling). **Reuse for RS485.**
+- `src/adders.v` — `half_adder` → `full_adder` (2 HAs + OR) → `adder4` (ripple carry). Structural.
+- `src/top_uart_hello.v` — Phase 1: streams `'U'` (bring-up sanity check).
+- `src/top_uart_adder.v` — Phase 2: auto-sweeps A,B, streams `"AA+BB=SS"`. Pair with `uart_adder.cst`.
+- `src/top_uart_calc.v` — Phase 3: request/response. Type two hex digits → FPGA computes → reply.
+  Pair with `uart_calc.cst`. (Does NOT auto-stream.)
+- `src/uart_adder.cst` (clk 47, tx 19), `src/uart_calc.cst` (clk 47, tx 19, rx 20),
+  `src/uart_adder.sdc` (27 MHz clock).
+- `dashboard/` — Vite + React + Tailwind v4 app + `bridge.py` (pyserial ↔ websockets, bidirectional).
+  Animates the ripple carry, shows a live stream log, and a hardware-backed calculator
+  (browser → bridge → FPGA → back). Run: `pip install -r requirements.txt; python bridge.py --port COMx`
+  then `npm install; npm run dev`.
+
+**Protocol:** calc mode takes two ASCII hex digits (each a 4-bit operand, `0`–`F`); non-hex bytes are
+ignored. Reply is decimal `"\r\nAA+BB=SS\r\n"` so PuTTY shows it AND the bridge regex
+`(\d+)\+(\d+)=(\d+)` parses it. PuTTY proof: `FF → 15+15=30` (full carry-out), `A5 → 10+05=15`.
+
+**Key concepts learned:** UART framing (start / 8 data LSB-first / stop, idle high); baud = clock
+divider; the **receiver is harder than the transmitter** (async input needs a 2-FF synchronizer to
+avoid metastability, and you sample mid-bit); **structural composition** (instantiating/wiring
+submodules); ripple carry is **spatially parallel but the carry is a sequential dependency**
+(propagation delay → motivates carry-lookahead); gate count: `adder4` = 20 two-input gates
+(8 XOR, 8 AND, 4 OR), which synthesis folds into a few LUT4s + the GW1NZ carry hardware.
+
+**Gotchas:** only one program can own the COM port (close PuTTY before running `bridge.py`);
+`top_uart_calc` is request/response only; use exactly ONE `.cst` per build (don't double-define
+clk/uart_tx); set the correct Top Module in Gowin when switching between the three tops.
+
+**Status:** Working on hardware. PuTTY round-trip, live sweep stream, and dashboard calculator all
+confirmed. (Initial miss: forgot the second RX jumper — worked instantly once added.)
+
+---
+
 ## Roadmap — future projects (each its own conversation, all aware of each other)
 
 Do these in order-ish; each builds on the last. **Reuse the pin map and conventions above.**
 
-1. **Full adder / multi-bit adder.** Add a carry-in to the half adder, then chain bits into a
-   2–4 bit ripple-carry adder. Introduces structural composition (instantiating modules).
-   Output: needs more than one LED → likely move to UART print or LCD, or encode on the one RGB LED.
+1. ✅ **DONE (Project 2).** ~~Full adder / multi-bit adder.~~ Built half→full→4-bit ripple adder.
 
-2. **Counter + clock/frequency divider.** Properly use the 27 MHz clock + flip-flops to do something
-   at a visible rate (blink, count). This is the real intro to **sequential logic** and the
-   foundation for baud-rate generation later. (Same idea as the "frequency divider" task-list item.)
+2. ~~**Counter + clock/frequency divider.**~~ ✅ **Covered in Project 2** — built clock dividers as
+   the UART baud generator, the sample tick, and the power-on reset. Could still do a dedicated
+   visible blink/counter if wanted, but the concept is solid.
 
-3. **Buttons + state (FSM).** Debouncing a real button, latching a press, building a finite state
-   machine. The core sequential-logic skill; everything serial depends on clean FSMs.
+3. **Buttons + state (FSM).** ⏳ **Partly done** — built several FSMs (UART TX/RX, the message
+   sender, the hex parser), but **NOT button debouncing** yet. Still worth a focused project:
+   debounce a real button, latch a press, edge-detect.
 
-4. **Drive the LCD and/or UART.** Bigger peripherals. UART = send data to the PC over USB serial
-   (read in Python with `pyserial`). LCD = the screen from the cloned examples. UART is the
-   stepping stone to RS485.
+4. **Drive the LCD and/or UART.** UART ✅ done (Project 2). **LCD still open** — parallel RGB panel
+   from the cloned examples (real video timing: HSYNC/VSYNC/DE/pixel clock).
 
-5. **RS485** (explicitly want to learn this). It's a **physical-layer** standard (OSI Layer 1):
+5. **RS485** ← **CHOSEN NEXT.** (explicitly want to learn this). It's a **physical-layer** standard (OSI Layer 1):
    differential 2-wire (A/B) bus, noise-resistant, long runs, multi-drop. It carries a protocol
    on top — typically **UART framing** (~data-link) and often **Modbus** (~application).
    Pipeline: FPGA UART → RS485 transceiver (e.g. MAX485) → twisted pair → transceiver →
    USB-RS485 dongle → Python. Build order: get UART solid first (project 4), then add the
    transceiver + framing. This is the likely "real" deliverable for sensor data → software.
+   **New FPGA concept it adds:** half-duplex bus → drive a **DE (driver-enable)** pin = `tx_busy`
+   (transmit only while sending, else release/tri-state the bus). Everything else reuses
+   `uart_tx`/`uart_rx` from Project 2 unchanged.
+   **CRITICAL 3.3V gotcha:** the GW1NZ IO is **3.3V (LVCMOS33)**. Use a **MAX3485** (3.3V part),
+   NOT a plain MAX485 (5V) — a 5V-powered transceiver's RO output back into the FPGA can
+   over-voltage/damage the 3.3V input. Get a 3.3V module.
+   **Parts to grab before next session:** (1) a USB-RS485 dongle (shows up as a COM port),
+   (2) a **MAX3485** breakout/module, (3) jumper wires for the A/B pair (twisted pair for a real
+   run; 120Ω termination optional on a short bench test).
+
+6. **Sound — PWM / square-wave audio.** Toggle a GPIO at audio frequencies via a clock divider
+   (reuses Project 2's divider skill) to drive a **piezo buzzer / small speaker** (through a
+   resistor or transistor). Progression: single tone (e.g. 440 Hz A) → melody from a note ROM →
+   UART-controlled synth (PC sends notes, FPGA plays) → PWM duty for volume / crude PCM. Cheap,
+   self-contained, fun. Hardware needed: a passive buzzer/speaker + maybe a resistor/transistor.
+
+7. **Video — VGA bit-bang or RGB LCD.** Both teach real **video timing** (pixel clock, H/V sync,
+   front/back porch, blanking).
+   - **VGA**: generate sync + RGB on GPIOs through a tiny resistor DAC to a VGA monitor. Iconic
+     FPGA project; draw color bars / a moving box / text. Needs a few resistors + a VGA breakout.
+   - **RGB LCD**: drive the parallel panel from the cloned `example_lcd` projects via the FPC
+     connector. Needs the specific Sipeed LCD. Note: HDMI/DVI is NOT realistic on the GW1NZ-1
+     (too small, no TMDS SERDES) — VGA/parallel-RGB is the path.
 
 ### How I want future conversations structured
 - One project per conversation, but **start each by reading this file** so it knows the others.
